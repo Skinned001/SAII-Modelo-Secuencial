@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución del Loss con Chart.js</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <h1>Entrenamiento del Modelo: Épocas vs Pérdida</h1>
+    <button id="btn-train" onclick="entrenarModelo()">Iniciar Entrenamiento</button>
+    <p id="status">Esperando para iniciar...</p>
+
+    <div class="chart-container">
+        <canvas id="lossChart"></canvas>
+    </div>
+
+    <script>
+        // 1. Preparar las variables globales para el gráfico
+        let epochValues = [];
+        let lossValues = [];
+        let lossChart;
+
+        // 2. Inicializar el gráfico vacío con Chart.js
+        function initChart() {
+            const ctx = document.getElementById('lossChart').getContext('2d');
+            lossChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: epochValues, // Eje X: Épocas
+                    datasets: [{
+                        label: 'Pérdida (Loss)',
+                        data: lossValues, // Eje Y: Valores de loss
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderWidth: 2,
+                        tension: 0.3 // Suaviza un poco la curva
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: { title: { display: true, text: 'Épocas' } },
+                        y: { title: { display: true, text: 'Valor de Pérdida' }, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        // 3. Función principal de entrenamiento
+        async function entrenarModelo() {
+            document.getElementById('btn-train').disabled = true;
+            document.getElementById('status').innerText = 'Entrenando...';
+
+            // Reiniciar datos si se vuelve a ejecutar
+            epochValues.length = 0;
+            lossValues.length = 0;
+            if (!lossChart) initChart();
+            lossChart.update();
+
+            // Crear un modelo simple
+            const model = tf.sequential();
+            model.add(tf.layers.dense({units: 1, inputShape: [1]}));
+            model.compile({optimizer: 'sgd', loss: 'meanSquaredError'});
+
+            // Generar datos ficticios (ej. y = 2x - 1)
+            const xs = tf.tensor2d([-1, 0, 1, 2, 3, 4], [6, 1]);
+            const ys = tf.tensor2d([-3, -1, 1, 3, 5, 7], [6, 1]);
+
+            // Entrenar el modelo
+            await model.fit(xs, ys, {
+                epochs: 100,
+                callbacks: {
+                    // Capturamos el loss al final de cada época
+                    onEpochEnd: async (epoch, logs) => {
+                        // Guardar los valores en los arreglos
+                        epochValues.push(epoch + 1);
+                        lossValues.push(logs.loss);
+
+                        // Actualizar el gráfico para ver la animación en vivo
+                        lossChart.update();
+                    }
+                }
+            });
+
+            document.getElementById('status').innerText = 'Entrenamiento finalizado.';
+            document.getElementById('btn-train').disabled = false;
+        }
+
+        // Inicializar el gráfico vacío al cargar la página
+        window.onload = initChart;
+    </script>
+</body>
+</html>

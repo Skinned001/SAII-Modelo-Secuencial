@@ -1,0 +1,67 @@
+/* style.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px 20px;
+    /* Fondo mezclando negro y naranja oscuro */
+    background: linear-gradient(135deg, #8b3400 0%, #111111 80%);
+    color: #f0f0f0;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #ff8c00; /* Naranja brillante para el título */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    width: 80%;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    /* Contenedor oscuro semi-transparente para resaltar la gráfica */
+    background-color: rgba(15, 15, 15, 0.9);
+    border: 2px solid #d35400; /* Borde naranja oscuro */
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    /* Botón naranja oscuro */
+    background-color: #d35400; 
+    border: 2px solid #000;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+}
+
+button:hover {
+    background-color: #ff6a00; /* Se ilumina al pasar el mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.7);
+}
+
+button:disabled {
+    background-color: #4a2000; /* Naranja muy apagado/marrón */
+    color: #888;
+    border-color: #222;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#status {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ffaf66; /* Naranja claro para que se lea bien */
+    margin-top: 15px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
